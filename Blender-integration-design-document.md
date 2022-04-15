@@ -18,6 +18,8 @@ Therefore regular sockets seem a more sensible option for IPC between Python and
 - Python side is the client
 - Use [Protobuf](https://developers.google.com/protocol-buffers)
 
+https://stackoverflow.com/questions/4185242/communication-between-python-client-and-java-server useful resource.
+
 ## Required information from Blender
 
 - All edge information for all visible objects as 3D coordinates (before projection)
