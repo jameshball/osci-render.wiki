@@ -1,5 +1,3 @@
-# Lua livecoding
-
 Allows an audio effect or audio source (e.g. in addition to .obj, .svg, etc.) to be loaded from a .lua file. This would allow users to define their own custom audio effects and audio sources, allowing for infinitely extensible functionality to osci-render.
 
 ## Implementation
