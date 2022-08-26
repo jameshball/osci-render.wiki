@@ -47,8 +47,23 @@ To open the folder containing error logs, click the "Open log folder" button. Th
 When creating an issue for osci-render, always provide a log file to help solve the problem! Please check the log files beforehand if there is any information about your username or machine name or directory structure that you'd like to keep private.
 
 ## Supported files
-1. .obj files
-2. .txt files
+
+Osci-render supports the following file types: `.obj`, `.txt`, `.svg`, and `.lua`. The default file that opens when you start a new project is a default 3D cube .obj file.
+
+Any file type can be edited when it's opened using the "Edit file" button. This opens a text editor window [LINK NEEDED] that allows you to change anything about the file. This could include changing the position of a cube's corner or changing the text displayed.
+
+### .obj files
+
+.obj files are 3D objects that can be displayed as a wireframe mesh in osci-render. The rotation of the object in each axis can be controlled using the 3D .obj settings panel.
+
+Osci-render supports extremely complex 3D objects if you give it enough time to calculate the most efficient way of traversing the 3D object when drawing it on the screen. This process can take a minute or more for complicated objects. For objects with a lot of vertices, you can enable GPU rendering [LINK NEEDED] if you have a computer with a decent graphics card to render the movement of the object at a higher framerate. This becomes essential when you are also hiding the hidden edges [LINK NEEDED] of an object.
+
+There is a great list of example .obj files available here: https://people.sc.fsu.edu/~jburkardt/data/obj/obj.html
+
+### .txt files
+
+.txt files are the simplest file type. Any text in the file is rendered to the display in the default sans-serif font of your operating system. To change the font being used, as well as the font style (Plain, Bold, or Italic), you can select the different options under "View" [LINK NEEDED] in the menu bar [LINK NEEDED] and then "Text File Font" and "Text File Font Style".
+
 3. .svg files
 4. .lua files (Lua live-coding)
 
