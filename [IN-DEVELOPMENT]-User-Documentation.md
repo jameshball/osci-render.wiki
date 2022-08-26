@@ -10,17 +10,41 @@ CURRENTLY ALL TODO
 
 ## Project select screen
 
-The project select screen is the first thing you'll see when you open osci-render:
+The project select screen is the first thing you'll see when you open osci-render. It's your hub for starting or re-opening projects and for learning about new features in osci-render.
 
 ![image](https://user-images.githubusercontent.com/38670946/186842273-1bc27835-e1b2-404c-898d-b8e53635bc2d.png)
 
 Here, you can open any recent projects, look at the changelog for the latest versions, and open log folders for debugging any errors.
 
+The most common thing you'll be doing here is opening a previous project, or starting a new one with the "Start new project" button.
+
 ### Changelog
 
-2. Recent files
-3. Starting muted
-4. Error log files
+The changelog mirrors the same changelog linked in GitHub releases. It should be an extensive view of any new changes added in recent versions of osci-render. Older versions are not documented here.
+
+Any contributors to specific versions are mentioned, as well as anybody that suggested the feature or raised the issue :)
+
+### Recent files
+
+Any project that you open in osci-render is saved to a list of recent files that will appear here every time you open osci-render. Clicking on any item in the list will open it in osci-render. Items in the list are ordered by how recently they were opened, so if you open a project at the bottom, it will move to the top the next time you look at the recent files.
+
+### Starting muted
+
+The audio from osci-render is very loud on start-up! This is a 'feature' in the sense that the image should ideally be as large as possible when displayed, so we need the volume of the audio to be loud so that it takes up more space.
+
+To mitigate against this, you can start osci-render muted by checking "Start muted" underneath the "Start new project" button. This setting is remembered for when you next open osci-render.
+
+This will have the effect of setting the volume slider in the Effects panel to 0 so that there is no audio. You can then start playing audio by changing the slider value to something above 0. The default volume value is 3 which should create an image that takes up the entire size of the oscilloscope display.
+
+### Error log files
+
+Unfortunately, osci-render is still in very active development and will run into errors! To help fix any bugs or errors, the log files are incredibly useful for me to be able to understand what problems are occurring to isolate the issue to a particular part of the program.
+
+Any error whilst running is saved to these log files, as well as more minor logs to give me extra information whilst debugging.
+
+To open the folder containing error logs, click the "Open log folder" button. This shows you every log created for every time you've run osci-render. There might be a lot in here, and it's fine to delete these if they are taking up space. There is a maximum size of 1MiB for any individual log file, but this is unlikely to ever be reached and most log files are less than 1KiB in size.
+
+When creating an issue for osci-render, always provide a log file to help solve the problem! Please check the log files beforehand if there is any information about your username or machine name or directory structure that you'd like to keep private.
 
 ## Supported files
 1. .obj files
