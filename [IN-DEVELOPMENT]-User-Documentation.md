@@ -6,12 +6,18 @@ Welcome to osci-render's user documentation!
 
 The goal of this documentation is to describe all aspects of osci-render in detail so that there are no longer any questions about any part of the program. If you read this and still have questions that you think should be answered in the documentation, please [raise an issue](https://github.com/jameshball/osci-render/issues/new) and let me know.
 
-# Chapters
-
 CURRENTLY ALL TODO
 
 ## Project select screen
-1. Changelog
+
+The project select screen is the first thing you'll see when you open osci-render:
+
+![image](https://user-images.githubusercontent.com/38670946/186842273-1bc27835-e1b2-404c-898d-b8e53635bc2d.png)
+
+Here, you can open any recent projects, look at the changelog for the latest versions, and open log folders for debugging any errors.
+
+### Changelog
+
 2. Recent files
 3. Starting muted
 4. Error log files
