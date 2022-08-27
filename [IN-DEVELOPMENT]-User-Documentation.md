@@ -38,13 +38,13 @@ This will have the effect of setting the volume slider in the Effects panel to 0
 
 ### Error log files
 
-Unfortunately, osci-render is still in very active development and will run into errors! To help fix any bugs or errors, the log files are incredibly useful for me to be able to understand what problems are occurring to isolate the issue to a particular part of the program.
+Unfortunately, osci-render is still in very active development and will run into errors! To help fix any bugs or errors, the log files are incredibly useful for me to understand what problems are occurring and isolate the issue to a particular part of the program.
 
 Any error whilst running is saved to these log files, as well as more minor logs to give me extra information whilst debugging.
 
 To open the folder containing error logs, click the "Open log folder" button. This shows you every log created for every time you've run osci-render. There might be a lot in here, and it's fine to delete these if they are taking up space. There is a maximum size of 1MiB for any individual log file, but this is unlikely to ever be reached and most log files are less than 1KiB in size.
 
-When creating an issue for osci-render, always provide a log file to help solve the problem! Please check the log files beforehand if there is any information about your username or machine name or directory structure that you'd like to keep private.
+When creating an issue for osci-render, always provide a log file to help solve the problem! Please check the log files beforehand if there is any information about your username, machine name, or directory structure that you'd like to keep private.
 
 ## Supported files
 
@@ -233,7 +233,25 @@ This is 'osci-render inside of osci-render' and generates audio samples to rende
 
 #### Optimising for performance
 
-Every single audio sample is generated with a call to the Lua program you've written. This means at high sample rates (i.e. 192kHz) you will run into performance issues if you are trying to generate complicated sounds as the script is literally running 192000 times per second!
+Every single audio sample is generated with a call to the Lua program you've written. This means at high sample rates (i.e. 192kHz) you will run into performance issues if you are trying to generate complicated sounds as the script is literally running 192,000 times per second! Because of this, you need to take performance into consideration if you are thinking about developing something complex in osci-render.
+
+The example script above is a very good case study for optimising the script for running at a high sample rate. The expensive functions in my program are `project` and `rotate`. Both of these, but especially `rotate`, do a lot of complex maths to rotate the point drawn and then project this into 2D coordinates. If I were to perform this for every single audio sample it would be extremely expensive and the audio samples would not be generated quickly enough.
+
+Instead, I only perform the rotation and projection when the line tracing the shape of the cube changes line. I make the assumption that there isn't much rotation between drawing the start of a line and the end of the line, and so the 2D coordinates of the start and end points don't change whilst the line is drawn. This is a fair assumption to make, as at any audible frequency and reasonable rotation speed the lines are drawn so quickly that there is very little rotation whilst drawing the line.
+
+If it were to take only 0.001 seconds to draw a single line, then I'm only doing expensive computation 1000 times per second, rather than 192,000 times per second if I did this for every audio sample. That's a 192x performance increase for practically nothing!
+
+**Re-using computation, or reducing expensive computation to only once every few-hundred audio samples, is the best way to improve performance.**
+
+If I were to create a game, physics engine, or anything that required constant computation every 'frame', it's best to only do this computation occasionally rather than every audio sample. You could do this by having the expensive computation in an `if` statement using `step`:
+
+```lua
+-- only do the expensive computation if step is a multiple of 400
+-- this means it only runs every 400 audio samples (which is still 480 times per second at 192kHz!)
+if step % 400 == 0 then
+  -- expensive computation
+end
+```
 
 ## Menu bar
 1. File
