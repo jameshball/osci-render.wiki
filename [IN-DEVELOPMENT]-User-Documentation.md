@@ -50,6 +50,8 @@ When creating an issue for osci-render, always provide a log file to help solve 
 
 Osci-render supports the following file types: `.obj`, `.txt`, `.svg`, and `.lua`. The default file that opens when you start a new project is a default 3D cube .obj file.
 
+You can open a file using the "Choose File" button in the Main settings panel [LINK NEEDED].
+
 Any file type can be edited when it's opened using the "Edit file" button. This opens a text editor window [LINK NEEDED] that allows you to change anything about the file. This could include changing the position of a cube's corner or changing the text displayed.
 
 ### .obj files
@@ -64,8 +66,174 @@ There is a great list of example .obj files available here: https://people.sc.fs
 
 .txt files are the simplest file type. Any text in the file is rendered to the display in the default sans-serif font of your operating system. To change the font being used, as well as the font style (Plain, Bold, or Italic), you can select the different options under "View" [LINK NEEDED] in the menu bar [LINK NEEDED] and then "Text File Font" and "Text File Font Style".
 
-3. .svg files
-4. .lua files (Lua live-coding)
+.txt files are also the most 'sensible' file to edit in osci-render [LINK NEEDED] since any changes made are immediately reflected as text.
+
+### .svg files
+
+.svg files are common vector image formats that look great on an oscilloscope as they are not defined in terms of pixels, but rather shapes and positions. They also naturally trace a path, making the image very crisp with very few jumps of the oscilloscope beam.
+
+A great list of example .svg files is available here: https://dev.w3.org/SVG/tools/svgweb/samples/svg-files/
+
+### .lua files (Lua live-coding)
+
+.lua files in osci-render are used to generate raw audio samples using the [Lua programming language](https://www.lua.org/). These work differently from the other files since they are a 'micro-program' within osci-render and have a state that you can completely configure yourself.
+
+When you create a .lua file using the "Create File" [LINK NEEDED] button, and then edit the file using "Edit File" [LINK NEEDED], you will see a simple example script that explains in detail how you can write a program in Lua.
+
+The return type of a Lua program is an array of two values. These correspond to the left and right audio channels of a single audio sample, or the x and y coordinates of a single dot drawn to the screen. These values should fall in the range of -1 to +1, with `{ -1, -1 }` being the left-most, bottom-most point, `{ 0, 0 }` being the centre of the display, and `{ 1, 1 }` being the right-most, top-most point.
+
+The most simple program would return a single dot or audio sample in the centre of the display. This would be silent if you were to listen to it since there is no movement in the image: `return { 0, 0 }`
+
+#### Pre-defined variables
+
+`step` is the name of a variable available by default which is the current sample number that is being generated. It is incremented every time the script is called, so it starts off with a value of 1 and will increase by one every time the script runs. `step` is fundamental when used as a 'phase' or 'theta' when calling mathematical functions that have a periodic output, like `math.sin`, `math.cos`, or `math.tan`.
+
+An example Lua program that draws a simple circle using `step` is as follows:
+
+```lua
+return { math.sin(step / 1000), math.cos(step / 1000) }
+```
+
+Here, we are using the `math.sin` and `math.cos` functions provided by Lua and detailed more below. A list of other interesting functions in the Lua `math` library is [here](https://www.tutorialspoint.com/lua/lua_math_library.htm).
+
+The `math` library also provides some constants such as `math.pi` that are very useful when dealing with rotation.
+
+`slider_a`, `slider_b`, `slider_c`, `slider_d`, and `slider_e` are other pre-defined variables that all correspond to the value of the corresponding sliders in the .lua file settings [LINK NEEDED]. When you change the value of a slider, or the slider's value is being animated by one of the animation effects, you'll see the value of this change.
+
+You can use the `slider_X` variables to control various aspects of the program, such as the ratio between frequencies in a Lissajous pattern, or the speed at which something oscillates.
+
+#### Helpful tips and examples
+
+When declaring a new variable, you might find it helpful to be able to set an initial value the first time the script runs, but use the previous value of the variable when it next runs. You can do this simply with the following:
+
+```lua
+-- sets 'theta' to 0 initially, or the previous value of
+-- 'theta' the last time this script ran
+theta = theta or 0
+```
+
+This would allow you to replicate the behaviour of `step` (i.e. starting at 1 and incrementing every call to the script) by doing:
+
+```lua
+my_step = my_step or 1
+my_step = my_step + 1
+```
+
+A fully comprehensive example of a complicated Lua script project for osci-render can be found here: https://james.ball.sh/docs/osci-seption.osci and the script is also below:
+
+```lua
+-- a=start point, b=end point, t=drawing progress
+function line(a, b, t)
+  return {
+  	a.x + t * (b.x - a.x),
+    a.y + t * (b.y - a.y)
+  }
+end
+
+focal_length = slider_c
+camera_z = slider_b * 10
+
+-- projects a 3D point into 2D
+function project(point)
+  return {
+  	x=point.x * focal_length / (point.z - camera_z),
+  	y=point.y * focal_length / (point.z - camera_z)
+  }
+end
+
+-- rotates a point in 3D
+function rotate(point, rotate_x, rotate_y, rotate_z)
+  x1 = point.x
+  y1 = point.y
+  z1 = point.z
+  
+  -- rotate around x-axis
+  cos = math.cos(rotate_x)
+  sin = math.sin(rotate_x)
+  y2 = cos * y1 - sin * z1
+  z2 = sin * y1 + cos * z1
+
+  -- rotate around y-axis
+  cos = math.cos(rotate_y)
+  sin = math.sin(rotate_y)
+  x2 = cos * x1 + sin * z2
+  z3 = -sin * x1 + cos * z2
+
+  -- rotate around z-axis
+  cos = math.cos(rotate_z)
+  sin = math.sin(rotate_z)
+  x3 = cos * x2 - sin * y2
+  y3 = sin * x2 + cos * y2
+  
+  return {
+    x=x3,
+    y=y3,
+    z=z3
+  }
+end
+
+num_points = 16
+-- 3D cube draw path
+points = {
+  {x=-1.0, y=-1.0, z=1.0},
+  {x=1.0, y=-1.0, z=1.0},
+  {x=1.0, y=-1.0, z=-1.0},
+  {x=-1.0, y=-1.0, z=-1.0},
+  {x=1.0, y=-1.0, z=-1.0},
+  {x=1.0, y=1.0, z=-1.0},
+  {x=-1.0, y=1.0, z=-1.0},
+  {x=-1.0, y=-1.0, z=-1.0},
+  {x=-1.0, y=-1.0, z=1.0},
+  {x=1.0, y=-1.0, z=1.0},
+  {x=1.0, y=1.0, z=1.0},
+  {x=-1.0, y=1.0, z=1.0},
+  {x=1.0, y=1.0, z=1.0},
+  {x=1.0, y=1.0, z=-1.0},
+  {x=-1.0, y=1.0, z=-1.0},
+  {x=-1.0, y=1.0, z=1.0}
+}
+
+-- percentage of the image that has currently been drawn
+drawing_progress = drawing_progress or 0
+drawing_progress = drawing_progress + 0.001 * slider_a
+progress_cutoff = slider_e
+
+if drawing_progress > progress_cutoff then
+  drawing_progress = 0
+end
+
+-- get the index of the start point of the current line
+start_index = math.floor(drawing_progress * num_points + 1)
+-- end point of current line is the next in the points table
+end_index = start_index + 1
+if end_index > num_points then
+  end_index = 1
+end
+
+-- doing this to avoid recomputation for every sample.
+-- prev_start ~= start_index == true whenever a new line has started
+if prev_start ~= start_index then
+  rotate_speed = slider_d * step / 1000
+  -- rotate and project the start and end points
+  proj_start = project(rotate(points[start_index], rotate_speed, rotate_speed, 0))
+  proj_end = project(rotate(points[end_index], rotate_speed, rotate_speed, 0))
+end
+
+prev_start = start_index
+
+-- work out what the relative progress drawn of the current line is
+draw_length = 1.0 / num_points
+line_progress = drawing_progress - (start_index - 1) * draw_length
+line_progress = num_points * line_progress
+
+return line(proj_start, proj_end, line_progress)
+```
+
+This is 'osci-render inside of osci-render' and generates audio samples to render the default cube that is displayed when you create a new osci-render project.
+
+#### Optimising for performance
+
+Every single audio sample is generated with a call to the Lua program you've written. This means at high sample rates (i.e. 192kHz) you will run into performance issues if you are trying to generate complicated sounds as the script is literally running 192000 times per second!
 
 ## Menu bar
 1. File
