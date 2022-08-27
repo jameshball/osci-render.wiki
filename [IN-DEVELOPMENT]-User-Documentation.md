@@ -254,21 +254,70 @@ end
 ```
 
 ## Menu bar
-1. File
-2. Audio
-    1. Changing audio device
-    2. Recording audio
-    3. Many-channel output
-3. MIDI
-4. View
-    1. GPU rendering
-    2. Hiding hidden meshes
-5. Sliders
-6. Window
-    1. Software Oscilloscope (sosci)
+
+Osci-render currently doesn't have a dedicated settings menu. Instead, the menu bar provides any settings that you are unlikely to need to use whilst performing or synthesising music. The menu bar is located at the top of the main application after opening a project:
+
+![menu bar](https://user-images.githubusercontent.com/38670946/187045332-cbcf89f2-e88c-4d36-954e-9ca66d055d63.png)
+
+### File
+
+![image](https://user-images.githubusercontent.com/38670946/187045365-d4827c2a-6dbb-46b5-a5b7-77f0a24f7139.png)
+
+The File menu shows all project-related actions. This includes a list of recent projects, actions to open a project, and also save the current project.
+
+In addition to using the menu, you can also use the following keyboard shortcuts:
+
+- Open Project - Ctrl/Cmd + O
+- Save Project - Ctrl/Cmd + S
+- Save Project As - Ctrl/Cmd + Shift + S
+
+### Audio
+
+![image](https://user-images.githubusercontent.com/38670946/187045478-a3599222-d692-4aaa-b271-4cddbaf0e192.png)
+
+Audio settings contain options to change the audio device you are outputting to, as well as recording the current audio being synthesised to a .wav file.
+
+#### Changing audio device
+
+You should see a list of different audio devices, as well as the sample rate and number of channels available for each device. The audio devices named "default" are all using Java's sound engine, which has the best-supported audio across different operating systems, however, this has the caveat of not being able to choose a different sound output to your operating system's default. To mitigate this, on Windows and Linux (unfortunately not macOS) you also have access to the rest of the audio devices on your machine.
+
+#### Using audio devices with many audio channels
+
+Osci-render supports multi-channel output at a basic level. If osci-render detects that you have an audio interface with more than 2 outputs, it will allow you to choose these as an option in the [list of audio devices](#changing-audio-device). You can then control the value of all additional channels using the "Brightness" slider. This will be an inaudible signal and only makes sense if you are using a DC-coupled audio interface since it's a static signal. This is named "Brightness" as it's currently only a static signal for use with CRT displays that have a Z channel for the intensity of the electron beam.
+
+#### Recording audio
+
+Osci-render supports high-quality lossless recordings of the audio being synthesised as a .wav file. You can either click "Record" or use the keyboard shortcut Ctrl/Cmd + R to start recording. When recording starts, this menu item will change to say "Stop recording" and when you press it or use Ctrl/Cmd + R again, it will stop recording and ask for you to provide a file name and location to save the .wav file. If no location is provided, osci-render will save it in the folder that it is being run from, to make sure that the recording isn't lost. When a file is saved, the location it has been saved to is detailed at the bottom of the Main settings panel [LINK NEEDED].
+
+You can also create a recording for a fixed length of time using the "Timed recording?" checkbox and then configure how long you want the recording to be using the "Record length" text box. This will automatically stop recording after the time has elapsed, prompting you for a location to save the recording immediately after the recording has finished.
+
+If you want to record the audio with a different bit depth or format, you can also change the "Recording audio sample" from the dropdown. The following audio sample formats are available:
+
+- Unsigned 8-bit integer
+- Signed 8-bit integer
+- Signed 16-bit integer (default)
+- Signed 24-bit integer
+- Signed 32-bit integer
+
+You should not notice any significant difference in audio or visual quality, especially past 16-bit. For reference, Java's sound engine (the default for osci-render) will play audio to your audio device using 16-bit signed integer audio samples.
+
+### MIDI
+### View
+#### GPU rendering
+#### Hiding hidden meshes
+### Sliders
+### Window
+#### Software Oscilloscope (sosci)
 
 ## Main interface
-1. Main settings panel
-2. 3D .obj settings panel
-3. Audio effects panel
-4. Frequency slider
+### Main settings panel
+### 3D .obj settings panel
+### Audio effects panel
+### Frequency slider
+### Microphone input
+
+## MIDI control
+
+## Blender
+
+## Projects
