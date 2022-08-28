@@ -374,4 +374,24 @@ Using the two sliders at the top-left, you can configure the intensity/brightnes
 
 ## Blender
 
+Osci-render has a [Blender](https://www.blender.org/) plugin that allows you to visualise a Blender scene in osci-render using Grease Pencil Line Art.
+
+This [video](https://www.youtube.com/watch?v=pCn297Ejvlw) explains how to install and use osci-render with Blender, with an overview of the process below:
+
+- Download the latest Blender add-on from [Releases](https://github.com/jameshball/osci-render/releases) named osci-render-blender-addon.zip
+- [Install and enable the add-on](https://docs.blender.org/manual/en/latest/editors/preferences/addons.html#installing-add-ons) in Blender
+- "osci-render settings" menu will now appear under "Render Properties"
+- Open osci-render
+- Click "Connect to osci-render" in Blender
+
+![image](https://user-images.githubusercontent.com/38670946/187078852-0255dbca-9db4-4d5d-bb4f-5df70a332cef.png)
+
+- If the text next to "Choose File" in the Main settings panel [LINK NEEDED] changes to "Rendering from external input" you have successfully connected
+- Add a camera to the scene in Blender (if there isn't one already)
+- Add a Scene Line Art object to the scene
+- Press Shift+A and navigate to Grease Pencil > Scene Line Art
+- Go to "Modifier Properties" of the newly created Line Art object
+- Click "Bake Line Art" under the the "Bake" settings to generate line art for the current animation/scene/camera
+- You should now see the scene on your oscilloscope!
+
 ## Projects
