@@ -4,7 +4,7 @@
 
 Welcome to osci-render's user documentation!
 
-The goal of this documentation is to describe all aspects of osci-render in detail so that there are no longer any questions about any part of the program. If you read this and still have questions that you think should be answered in the documentation, please [raise an issue](https://github.com/jameshball/osci-render/issues/new) and let me know.
+The goal of this documentation is to describe all aspects of osci-render in detail. If you read this and still have questions that you think should be answered in the documentation, please [raise an issue](https://github.com/jameshball/osci-render/issues/new) and let me know.
 
 CURRENTLY ALL TODO
 
