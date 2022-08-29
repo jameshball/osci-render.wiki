@@ -364,11 +364,127 @@ Clicking on "Open Software Oscilloscope" will open [james.ball.sh/oscilloscope](
 Using the two sliders at the top-left, you can configure the intensity/brightness of the beam using the intensity slider, as well as the hue of the lines drawn.
 
 ## Main interface
+
 ### Main settings panel
+
+![image](https://user-images.githubusercontent.com/38670946/187172784-56d6d2f3-73c3-454c-9409-67a17267ac44.png)
+
+The main settings panel is where you can open new files and folders, as well as edit open files and create new files. There is also text on this panel describing the current frequency, the currently open file, and information about audio recordings.
+
+#### File modification
+
+In the top-left are all the file modification buttons. These allow you to do the following:
+
+- Open one of the [supported file types](#supported-files) using "Choose File" which opens up a file dialog allowing you to choose a file
+- Edit the file in a separate [text editor](#text-editor) window that is currently open using "Edit File"
+- Close the currently open file using "Close File"
+- Open a folder containing [supported file types](#supported-files) using "Choose Folder" which opens all of the files in osci-render
+
+Editing files happens instantaneously and changes are immediately reflected in the visuals and audio. This means you can modify .obj files, for example, from within osci-render and change the position of vertices, or type a sentence and have it be written in real-time when editing .txt files.
+
+When you have multiple files open, you can cycle between them using the 'j' and 'k' keys on your keyboard to move forward and backwards through the list of files. You can also press 'i' to start the playback of all the files so that they cycle automatically. You can then use 'u' and 'o' to change the speed of the playback and press 'i' again to stop playback.
+
+When you open a folder, the files will be opened in alphabetical order, so if you want to cycle through the files in a particular order, you should keep this in mind.
+
+If you close all open files, the file name will change to "No files open!" and any audio will stop.
+
+You can also create new files from within osci-render using the text box and dropdown at the bottom of the panel to type the name and choose the type of the file, and then create it using "Create File". This will add it to the files you currently have open. When you create a file like this, an appropriate demo/example file is created for the file type chosen:
+
+##### .lua example file
+
+```lua
+--
+-- .lua files can be used to make your own custom audio sources!
+-- Lua documentation: https://www.lua.org/docs.html
+--
+-- All variables are saved between calls to this script.
+--
+-- Below is a simple example of an audio effect that makes a
+-- nice visual on an oscilloscope and shows off some of the
+-- functionality available.
+--
+-- The variable 'step' used below is incremented with every
+-- call to this script, starting at 1.
+--
+
+-- sets 'theta' to 0 initially, or the previous value of
+-- 'theta' the last time this script ran
+theta = theta or 0
+
+-- updates 'theta' using 'step'
+theta = theta + math.sqrt(step) / 1000000000
+
+-- 'slider_a', 'slider_b', ..., 'slider_e' are controlled by
+-- the respective sliders in the .lua file settings
+left_scale = 0.3 * slider_a
+right_scale = 0.3 * slider_b
+
+-- Returns audio samples that will be played back
+return {
+  -- left audio channel
+  left_scale * math.tan(theta * step),
+  -- right audio channel
+  right_scale * math.tan(theta * step + math.pi / 2)
+}
+```
+
+Draws an experimental oscillating tan function.
+
+##### .svg example file
+
+```html
+<svg><path d="M 0,0 a 75,75 0 1,0 150,0 a 75,75 0 1,0 -150,0"/></svg>
+```
+
+Draws a circle.
+
+##### .obj example file
+
+```
+v 1.000000 1.000000 -1.000000
+v 1.000000 -1.000000 -1.000000
+v 1.000000 1.000000 1.000000
+v 1.000000 -1.000000 1.000000
+v -1.000000 1.000000 -1.000000
+v -1.000000 -1.000000 -1.000000
+v -1.000000 1.000000 1.000000
+v -1.000000 -1.000000 1.000000
+f 1/1/1 5/2/1 7/3/1 3/4/1
+f 4/5/2 3/4/2 7/6/2 8/7/2
+f 8/8/3 7/9/3 5/10/3 6/11/3
+f 6/12/4 2/13/4 4/5/4 8/14/4
+f 2/13/5 1/1/5 3/4/5 4/5/5
+f 6/11/6 5/10/6 1/1/6 2/13/6
+```
+
+Draws a 3D cube.
+
+##### .txt example file
+
+```
+hello
+```
+
+Draws the text `hello`.
+
+#### Other
+
+When [recording audio](#recording-audio), the text at the bottom of the panel will change to "Recording...", and upon saving the file successfully it will change to the file location where it has been saved.
+
+The current 'actual' frequency of the audio is displayed for each audio channel next to "L/R Frequency". This will potentially be very different to the [Target frequency slider](#frequency-slider) as it considers the frequency after all effects have been applied. This is calculated using a [Fourier Transform](https://en.wikipedia.org/wiki/Fourier_transform), which works by 'binning' different frequencies, so this number is an approximation of the real frequency you hear.
+
+The Octave slider snaps to specific values between -5 and +5. These values correspond to the number of octave shifts to be applied to the current frequency as specified in the [Target frequency slider](#frequency-slider). Increasing the audio by a single octave has the effect of doubling the target frequency, whereas decreasing the octave halves the frequency.
+
+The Mic Volume slider controls how sensitive [microphone input](#microphone-input) affecting sliders is. If you change the range of this slider using the [Sldiers](#sliders) menu item, you can also make the microphone input decrease a slider's value.
+
 ### 3D .obj settings panel
 ### Audio effects panel
 ### Frequency slider
 ### Microphone input
+
+## Text editor
+
+
 
 ## MIDI control
 
