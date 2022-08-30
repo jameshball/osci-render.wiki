@@ -518,7 +518,21 @@ Each slider corresponds to the value of a pre-defined variable with a similar na
 ### Audio effects panel
 ### Frequency slider
 
+![image](https://user-images.githubusercontent.com/38670946/187370762-dcc38857-2cf9-4f1d-af17-ef1c18535aec.png)
+
+The frequency slider controls how quickly the image is drawn, which in turn controls the frequency of the audio. A target frequency of 400Hz, for example, would draw the image 400 times per second, and the loudest real frequency is usually some multiple of 400Hz. This is named "Target frequency" as it is not necessarily the actual frequency you will hear. Any audio effects applied will have an impact on the current frequency, meaning the L/R frequencies in the [Main settings panel](#main-settings-panel) could be vastly different to the frequency specified on this slider.
+
 ## Text editor
+
+![image](https://user-images.githubusercontent.com/38670946/187372302-6431b473-3fac-4471-8c8a-c4461ffcde0c.png)
+
+The text editor is used to edit files in osci-render. While it is currently quite barebones, it provides syntax highlighting and other standard features of a text editor, including undo/redo, and find and replace. Any changes made to a file are immediately reflected in the audio/visuals.
+
+For more specific documentation on the general features of the text editor, it's best to look at [CodeMirror's documentation](https://codemirror.net/) as this is the library I am using.
+
+Currently, there are two ways of opening the text editor. The most common way is by pressing the "Edit File" button in the [Main settings panel](#main-settings-panel), which allows you to modify the file you currently have open. The other place this is used is for the 3D perspective effect [LINK NEEDED] to define a custom program using [Lua live-coding](#lua-files-lua-live-coding) to transform the 3D coordinates given as an input.
+
+You can only have one text editor window open at once, which means that any previous window will close if you open the text editor again. This currently causes a few issues since the same text editor is reused, such as [undoing/redoing carrying over between different files](https://github.com/jameshball/osci-render/issues/120).
 
 ## MIDI control
 
