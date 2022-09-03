@@ -2,7 +2,7 @@
   <img width="267" height="256" src="https://user-images.githubusercontent.com/38670946/186600572-ccbc7600-86bc-4f3b-bb78-a6b2a0e74766.png" />
 </p>
 
-Welcome to osci-render's user documentation!
+*Welcome to osci-render's user documentation!*
 
 The goal of this documentation is to describe all aspects of osci-render in detail. If you read this and still have questions that you think should be answered in the documentation, please [raise an issue](https://github.com/jameshball/osci-render/issues/new) and let me know.
 
@@ -581,30 +581,91 @@ Very similar to the [vertical shift](#vertical-shift) effect, except now the dis
 
 #### Translation
 
+The translation effect moves the image around the screen according to the values of the translation x and y textboxes. The x textbox controls the horizontal position of the image, and the y textbox controls the vertical position.
+
+As well as changing the value in the textbox, you can also move the object more intuitively using your mouse by selecting the "Translate with Mouse" checkbox. Whilst this is checked, moving your mouse will move the image on the screen. Press Esc to disable the checkbox and leave the image in the position of your mouse.
+
+To reset the translation back to the origin without having to accurately position your mouse or change the value of the textboxes, just click "Reset Translation".
+
+Translation scale changes how sensitive the image is to translation. It is most useful for when you want to make fine adjustments to the translation using your mouse, or want to significantly increase the translation.
+
 ![translation](https://user-images.githubusercontent.com/38670946/188279846-92b0d324-c826-42a0-9c38-9b8126575fc6.gif)
+
+You can also choose to translate the image in an ellipse, using the x and y translation values to control the size and shape of the ellipse. The translation speed slider can be used to control how quickly it moves in the elliptical path.
+
+This effect has almost no effect on the audio and is mainly a visual effect. You might hear the effects of applying translation in an ellipse if you have an extremely high translation speed.
 
 #### Volume
 
+There are two volume sliders in osci-render. The first, "Master volume", is self-explanatory and controls the volume of the whole program. This is set to 0 by default if in the [project select screen](#project-select-screen) you tick the checkbox for "Start muted", and otherwise has a default value of 3.
+
+The second volume slider modifies the sine waves of the non-main audio channels when playing back [midi](#midi-control). This is used to control how much of these sine waves you want to see and hear, as they will distort the image.
 
 #### 2D Rotate
 
+2D Rotate speed controls how quickly the image rotates. When the value is at 0, no rotation is applied. At values larger than 0 it rotates anti-clockwise, and at values less than 0 it rotates clockwise.
+
 ![rotate](https://user-images.githubusercontent.com/38670946/188279928-584835da-18aa-41b5-9154-21bd4b11c2e9.gif)
 
-### 3D Perspective
+You can hear a 'rotation' or panning audio effect when this is active and can clearly hear how quickly it is rotating.
+
+#### 3D Perspective
+
+3D perspective treats the image as a 3D object. It acts as if the image is projected onto a flat face and then that face is rotated around in 3D.
+
+When the 3D perspective slider is at 0, no effect is applied. Between 0 and 1, the effect is partially applied, and at 1 it is fully enabled. You can get some very interesting effects when it's between 0 and 1 as it is halfway between being a 3D object and being a 2D image.
+
+The 3D Distance slider controls how far away from the camera the 3D object is. If you increase the value, it will have the effect of making the image smaller. Since this is perspective projected from 3D coordinates into 2D, perspective distortion will appear. This also controls the value of the `z` pre-defined variable when modifying the depth function.
+
+The 3D rotation controls mirror those in the [3D .obj settings panel](#3d-obj-settings-panel), including the [fixed rotation axis](#fixed-rotation-axis) icons to the right of the rotation axis sliders.
+
+"Reset 3D Rotation" behaves as you would expect and resets all the rotation sliders back to 0.
+
+Using [Lua live-coding](#lua-files-lua-live-coding), you can also modify the function that controls the 3D position of every point drawn to the screen. This could allow you to change the depth of the image in a sine wave based on the x position of the point being drawn, or even create a sphere that has the image as a texture wrapped around it.
+
+When clicking "Modify Depth Function", a [text editor](#text-editor) will appear allowing you to edit the Lua. There are three pre-defined variables: `x`, `y`, and `z`, corresponding to the initial x position, y position, and z position (depth) of the image. The most simple script, `return { x, y, z }` will apply no effect and return the same position and depth as default.
 
 ![3D perspective](https://user-images.githubusercontent.com/38670946/188280383-7ad24124-c9d9-435f-ab52-c8413acacdd3.gif)
 
-![depth function](https://user-images.githubusercontent.com/38670946/188280003-417cc218-1607-4d33-9364-8a11156fdec8.png)
+Some example depth functions in Lua:
 
-#### Trace max
+```lua
+-- Vary the depth of the image based on the x position
+
+return {
+  -- x-position
+  x,
+  -- y-position
+  y,
+  -- z-position
+  z + 0.1 * math.sin(10 * x),
+}
+```
+
+```lua
+y = 0.4 * y
+
+-- Equirectangular projection to wrap the image onto a sphere
+
+return {
+  -- x-position
+  math.sin(math.pi * x) * math.cos(math.pi * y),
+  -- y-position
+  math.sin(math.pi * -y),
+  -- z-position
+  z + math.cos(math.pi * x) * math.cos(math.pi * y),
+}
+```
+
+#### Trace max and trace min
+
+Trace max/min control how much of the image is currently being drawn. The value of trace max controls the proportion of the image that is drawn starting from the start of the image draw path and ending at the value of trace max as a proportion of the entire draw path. Trace min is slightly different since it starts at the end of the image and ends at the value of trace min as a proportion of the draw path in reverse.
+
+This means that the only difference between trace max and trace min is the direction that the trace effect is applied.
 
 ![trace max](https://user-images.githubusercontent.com/38670946/188280782-9ac568fa-91ae-43d0-a6a4-91dd686aaaf2.gif)
 
-#### Trace min
-
 ![trace min](https://user-images.githubusercontent.com/38670946/188280789-68210635-4d0e-487e-951e-e8ffb030f8c4.gif)
-
-remaining effects todo
 
 ### Frequency slider
 
