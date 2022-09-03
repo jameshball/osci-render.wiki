@@ -6,9 +6,9 @@ Welcome to osci-render's user documentation!
 
 The goal of this documentation is to describe all aspects of osci-render in detail. If you read this and still have questions that you think should be answered in the documentation, please [raise an issue](https://github.com/jameshball/osci-render/issues/new) and let me know.
 
-CURRENTLY ALL TODO
-
 ## Getting started
+
+todo
 
 ## Project select screen
 
@@ -579,6 +579,8 @@ Very similar to the [vertical shift](#vertical-shift) effect, except now the dis
 
 ![horizontal shift](https://user-images.githubusercontent.com/38670946/188268790-8f41a3d6-cee3-4073-9895-e3345c68b49a.gif)
 
+remaining effects todo
+
 ### Frequency slider
 
 ![image](https://user-images.githubusercontent.com/38670946/187370762-dcc38857-2cf9-4f1d-af17-ef1c18535aec.png)
@@ -599,9 +601,15 @@ You can only have one text editor window open at once, which means that any prev
 
 ## MIDI control
 
+todo
+
 ### Microphone input
 
+todo
+
 ## Animation
+
+todo
 
 ## Blender
 
@@ -626,3 +634,5 @@ This [video](https://www.youtube.com/watch?v=pCn297Ejvlw) explains how to instal
 - You should now see the scene on your oscilloscope!
 
 ## Projects
+
+todo
