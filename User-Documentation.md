@@ -533,7 +533,7 @@ Vector cancelling is one of the least intuitive effects available. It works by n
 
 This makes use of extremely high-frequency audio so visualisation of this will vary a lot on different CRT displays. It also does not 'accurately' display using the software oscilloscope, so this is really one for you to test with yourself.
 
-![vector cancelling](https://user-images.githubusercontent.com/38670946/188266310-b4ca93ea-e362-4258-a2b4-a20ae2ccba95.gif)
+![vector cancelling](https://user-images.githubusercontent.com/38670946/188269071-4bb3d130-c520-49ce-beb8-30da2dd08b0b.gif)
 
 This effect has very little effect on the audio, other than the volume. You will hear some artifacts from the extremely high-frequency audio, but otherwise, it's not obvious it's even enabled from the audio alone.
 
