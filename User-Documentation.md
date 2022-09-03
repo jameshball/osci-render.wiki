@@ -579,6 +579,31 @@ Very similar to the [vertical shift](#vertical-shift) effect, except now the dis
 
 ![horizontal shift](https://user-images.githubusercontent.com/38670946/188268790-8f41a3d6-cee3-4073-9895-e3345c68b49a.gif)
 
+#### Translation
+
+![translation](https://user-images.githubusercontent.com/38670946/188279846-92b0d324-c826-42a0-9c38-9b8126575fc6.gif)
+
+#### Volume
+
+
+#### 2D Rotate
+
+![rotate](https://user-images.githubusercontent.com/38670946/188279928-584835da-18aa-41b5-9154-21bd4b11c2e9.gif)
+
+### 3D Perspective
+
+![3D perspective](https://user-images.githubusercontent.com/38670946/188280383-7ad24124-c9d9-435f-ab52-c8413acacdd3.gif)
+
+![depth function](https://user-images.githubusercontent.com/38670946/188280003-417cc218-1607-4d33-9364-8a11156fdec8.png)
+
+#### Trace max
+
+![trace max](https://user-images.githubusercontent.com/38670946/188280782-9ac568fa-91ae-43d0-a6a4-91dd686aaaf2.gif)
+
+#### Trace min
+
+![trace min](https://user-images.githubusercontent.com/38670946/188280789-68210635-4d0e-487e-951e-e8ffb030f8c4.gif)
+
 remaining effects todo
 
 ### Frequency slider
