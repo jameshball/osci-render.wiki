@@ -52,23 +52,23 @@ When creating an issue for osci-render, always provide a log file to help solve 
 
 Osci-render supports the following file types: `.obj`, `.txt`, `.svg`, and `.lua`. The default file that opens when you start a new project is a default 3D cube .obj file.
 
-You can open a file using the "Choose File" button in the Main settings panel [LINK NEEDED].
+You can open a file using the "Choose File" button in the [Main settings panel](#main-settings-panel).
 
-Any file type can be edited when it's opened using the "Edit file" button. This opens a text editor window [LINK NEEDED] that allows you to change anything about the file. This could include changing the position of a cube's corner or changing the text displayed.
+Any file type can be edited when it's opened using the "Edit file" button. This opens a [text editor window](#text-editor) that allows you to change anything about the file. This could include changing the position of a cube's corner or changing the text displayed.
 
 ### .obj files
 
 .obj files are 3D objects that can be displayed as a wireframe mesh in osci-render. The rotation of the object in each axis can be controlled using the 3D .obj settings panel.
 
-Osci-render supports extremely complex 3D objects if you give it enough time to calculate the most efficient way of traversing the 3D object when drawing it on the screen. This process can take a minute or more for complicated objects. For objects with a lot of vertices, you can enable GPU rendering [LINK NEEDED] if you have a computer with a decent graphics card to render the movement of the object at a higher framerate. This becomes essential when you are also hiding the hidden edges [LINK NEEDED] of an object.
+Osci-render supports extremely complex 3D objects if you give it enough time to calculate the most efficient way of traversing the 3D object when drawing it on the screen. This process can take a minute or more for complicated objects. For objects with a lot of vertices, you can enable [GPU rendering](#hiding-hidden-meshes-and-gpu-rendering) if you have a computer with a decent graphics card to render the movement of the object at a higher framerate. This becomes essential when you are also [hiding the hidden edges](#hiding-hidden-meshes-and-gpu-rendering) of an object.
 
 There is a great list of example .obj files available here: https://people.sc.fsu.edu/~jburkardt/data/obj/obj.html
 
 ### .txt files
 
-.txt files are the simplest file type. Any text in the file is rendered to the display in the default sans-serif font of your operating system. To change the font being used, as well as the font style (Plain, Bold, or Italic), you can select the different options under "View" [LINK NEEDED] in the menu bar [LINK NEEDED] and then "Text File Font" and "Text File Font Style".
+.txt files are the simplest file type. Any text in the file is rendered to the display in the default sans-serif font of your operating system. To change the font being used, as well as the font style (Plain, Bold, or Italic), you can select the different options under [View](#view) in the [menu bar](#menu-bar) and then "Text File Font" and "Text File Font Style".
 
-.txt files are also the most 'sensible' file to edit in osci-render [LINK NEEDED] since any changes made are immediately reflected as text.
+.txt files are also the most 'sensible' [file to edit](#file-modification) in osci-render since any changes made are immediately reflected as text.
 
 ### .svg files
 
@@ -80,7 +80,7 @@ A great list of example .svg files is available here: https://dev.w3.org/SVG/too
 
 .lua files in osci-render are used to generate raw audio samples using the [Lua programming language](https://www.lua.org/). These work differently from the other files since they are a 'micro-program' within osci-render and have a state that you can completely configure yourself.
 
-When you create a .lua file using the "Create File" [LINK NEEDED] button, and then edit the file using "Edit File" [LINK NEEDED], you will see a simple example script that explains in detail how you can write a program in Lua.
+When you create a .lua file using the [Create File](#file-modification) button, and then edit the file using [Edit File](#file-modification), you will see a simple example script that explains in detail how you can write a program in Lua.
 
 The return type of a Lua program is an array of two values. These correspond to the left and right audio channels of a single audio sample, or the x and y coordinates of a single dot drawn to the screen. These values should fall in the range of -1 to +1, with `{ -1, -1 }` being the left-most, bottom-most point, `{ 0, 0 }` being the centre of the display, and `{ 1, 1 }` being the right-most, top-most point.
 
@@ -100,7 +100,7 @@ Here, we are using the `math.sin` and `math.cos` functions provided by Lua and d
 
 The `math` library also provides some constants such as `math.pi` that are very useful when dealing with rotation.
 
-`slider_a`, `slider_b`, `slider_c`, `slider_d`, and `slider_e` are other pre-defined variables that all correspond to the value of the corresponding sliders in the .lua file settings [LINK NEEDED]. When you change the value of a slider, or the slider's value is being animated by one of the animation effects, you'll see the value of this change.
+`slider_a`, `slider_b`, `slider_c`, `slider_d`, and `slider_e` are other pre-defined variables that all correspond to the value of the corresponding sliders in the [.lua file settings](#lua-settings-panel). When you change the value of a slider, or the slider's value is being animated by one of the animation effects, you'll see the value of this change.
 
 You can use the `slider_X` variables to control various aspects of the program, such as the ratio between frequencies in a Lissajous pattern, or the speed at which something oscillates.
 
@@ -289,7 +289,7 @@ Osci-render supports multi-channel output at a basic level. If osci-render detec
 
 #### Recording audio
 
-Osci-render supports high-quality lossless recordings of the audio being synthesised as a .wav file. You can either click "Record" or use the keyboard shortcut Ctrl/Cmd + R to start recording. When recording starts, this menu item will change to say "Stop recording" and when you press it or use Ctrl/Cmd + R again, it will stop recording and ask for you to provide a file name and location to save the .wav file. If no location is provided, osci-render will save it in the folder that it is being run from, to make sure that the recording isn't lost. When a file is saved, the location it has been saved to is detailed at the bottom of the Main settings panel [LINK NEEDED].
+Osci-render supports high-quality lossless recordings of the audio being synthesised as a .wav file. You can either click "Record" or use the keyboard shortcut Ctrl/Cmd + R to start recording. When recording starts, this menu item will change to say "Stop recording" and when you press it or use Ctrl/Cmd + R again, it will stop recording and ask for you to provide a file name and location to save the .wav file. If no location is provided, osci-render will save it in the folder that it is being run from, to make sure that the recording isn't lost. When a file is saved, the location it has been saved to is detailed at the bottom of the [Main settings panel](#main-settings-panel).
 
 You can also create a recording for a fixed length of time using the "Timed recording?" checkbox and then configure how long you want the recording to be using the "Record length" text box. This will automatically stop recording after the time has elapsed, prompting you for a location to save the recording immediately after the recording has finished.
 
@@ -347,7 +347,7 @@ GPU rendering is disabled by default due to incompatibility with some machines. 
 
 The Sliders menu allows you to change the minimum and maximum values that any slider in the interface can have. You can choose a slider to modify by using the dropdown, and then change the minimum and maximum values using the "Min" and "Max" text boxes.
 
-Sliders mapped to MIDI CC channels will use the new range, and any animations [LINK NEEDED] will now animate between the new min and max values set. This is the easiest way of making an animation only oscillate between a smaller range of values than the default.
+Sliders mapped to MIDI CC channels will use the new range, and any [animations](#animation) will now animate between the new min and max values set. This is the easiest way of making an animation only oscillate between a smaller range of values than the default.
 
 ### Window
 
@@ -499,7 +499,7 @@ You can also control the x and y axes of rotation by moving the mouse if you sel
 
 #### Fixed rotation axis
 
-Next to the three rotation axes in 3D .obj file settings, and also next to the 3D rotation sliders for the 3D perspective effect [LINK NEEDED], there is the following icon:
+Next to the three rotation axes in 3D .obj file settings, and also next to the 3D rotation sliders for the [3D perspective effect](#3d-perspective), there is the following icon:
 
 ![fixed rotation axis](https://user-images.githubusercontent.com/38670946/187193362-63004d45-edeb-4d40-a1f7-67197b511682.svg)
 
@@ -681,7 +681,7 @@ The text editor is used to edit files in osci-render. While it is currently quit
 
 For more specific documentation on the general features of the text editor, it's best to look at [CodeMirror's documentation](https://codemirror.net/) as this is the library I am using.
 
-Currently, there are two ways of opening the text editor. The most common way is by pressing the "Edit File" button in the [Main settings panel](#main-settings-panel), which allows you to modify the file you currently have open. The other place this is used is for the 3D perspective effect [LINK NEEDED] to define a custom program using [Lua live-coding](#lua-files-lua-live-coding) to transform the 3D coordinates given as an input.
+Currently, there are two ways of opening the text editor. The most common way is by pressing the "Edit File" button in the [Main settings panel](#main-settings-panel), which allows you to modify the file you currently have open. The other place this is used is for the [3D perspective effect](#3d-perspective) to define a custom program using [Lua live-coding](#lua-files-lua-live-coding) to transform the 3D coordinates given as an input.
 
 You can only have one text editor window open at once, which means that any previous window will close if you open the text editor again. This currently causes a few issues since the same text editor is reused, such as [undoing/redoing carrying over between different files](https://github.com/jameshball/osci-render/issues/120).
 
@@ -689,7 +689,7 @@ You can only have one text editor window open at once, which means that any prev
 
 todo
 
-### Microphone input
+## Microphone input
 
 todo
 
@@ -711,7 +711,7 @@ This [video](https://www.youtube.com/watch?v=pCn297Ejvlw) explains how to instal
 
 ![image](https://user-images.githubusercontent.com/38670946/187078852-0255dbca-9db4-4d5d-bb4f-5df70a332cef.png)
 
-- If the text next to "Choose File" in the Main settings panel [LINK NEEDED] changes to "Rendering from external input" you have successfully connected
+- If the text next to "Choose File" in the [Main settings panel](#main-settings-panel) changes to "Rendering from external input" you have successfully connected
 - Add a camera to the scene in Blender (if there isn't one already)
 - Add a Scene Line Art object to the scene
 - Press Shift+A and navigate to Grease Pencil > Scene Line Art
