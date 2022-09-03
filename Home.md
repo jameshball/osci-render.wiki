@@ -2,7 +2,7 @@
   <img width="267" height="256" src="https://user-images.githubusercontent.com/38670946/186600572-ccbc7600-86bc-4f3b-bb78-a6b2a0e74766.png" />
 </p>
 
-*Welcome to osci-render's user documentation!*
+# Osci-render User Documentation
 
 The goal of this documentation is to describe all aspects of osci-render in detail. If you read this and still have questions that you think should be answered in the documentation, please [raise an issue](https://github.com/jameshball/osci-render/issues/new) and let me know.
 
