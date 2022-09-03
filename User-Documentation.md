@@ -516,6 +516,69 @@ Each slider corresponds to the value of a pre-defined variable with a similar na
 "Reset Step Counter" resets the value of the `step` pre-defined variable back to the original value of 1. This can be useful if you are writing a Lua program that uses `step` as a way of animating through different sounds or visuals - you can 'reset' the animation using this.
 
 ### Audio effects panel
+
+![audio effects](https://user-images.githubusercontent.com/38670946/188266431-670d0ca9-b652-4fb1-b4fe-0e0936b11b3c.png)
+
+The audio effects are one of the most important parts of osci-render. Here, you can make any transformations to the image and audio that you're rendering from the files you've opened.
+
+This covers each in detail, along with a GIF of every effect so you can see the visual effect.
+
+All effects have been designed in a way such that a value of 0 means that the effect is completely disabled and will not change the visuals or audio, whereas higher values apply the effect more.
+
+Every single effect can be [animated](#animation).
+
+#### Vector cancelling
+
+Vector cancelling is one of the least intuitive effects available. It works by negating or 'flipping' the occasional audio sample by multiplying it by -1 in the left/x and right/y audio channels. The value of the slider determines how frequently the audio samples are flipped. The default value (approx. 0.111) flips the audio samples every other sample, and as you increase the slider, it will negate more often, making the mirrored image the prominent one.
+
+This makes use of extremely high-frequency audio so visualisation of this will vary a lot on different CRT displays. It also does not 'accurately' display using the software oscilloscope, so this is really one for you to test with yourself.
+
+![vector cancelling](https://user-images.githubusercontent.com/38670946/188266310-b4ca93ea-e362-4258-a2b4-a20ae2ccba95.gif)
+
+This effect has very little effect on the audio, other than the volume. You will hear some artifacts from the extremely high-frequency audio, but otherwise, it's not obvious it's even enabled from the audio alone.
+
+At the default value of around 0.111, you will hear almost nothing, but still get an image on your display. This is because at this value every other sample is inverted and the audio 'cancels' itself out - making it almost silent.
+
+#### Bit crush
+
+Bit crush makes the image look pixelated by limiting the precision of every audio sample or point drawn to the display. This means that values such as 0.11 or 0.09 might get rounded to 0.1 creating a 'blocky' feel to the visuals and audio.
+
+![bit crush](https://user-images.githubusercontent.com/38670946/188266656-58e3ef86-8bc9-47ad-92cd-e689981ca000.gif)
+
+At small values, the audio doesn't change much whilst the image is clearly different. However, at much larger values, both the image and audio are extremely distorted.
+
+#### Wobble
+
+The wobble effect applies a sine wave to the image at a similar frequency to the image. This displaces it with a signal that is *almost* the same, creating an oscillation or 'wobble' effect. Occasionally, this can apply a sine wave that is exactly the same frequency, removing any oscillation and displacing the image slightly.
+
+![wobble](https://user-images.githubusercontent.com/38670946/188267110-82ada58b-a121-4e03-a583-743f71328752.gif)
+
+You will hear a faint sine wave if your image is being rendered in audible ranges frequencies that gets louder as you increase the value of the slider.
+
+The frequency of the sine wave is calculated when you enable the wobble effect using the actual frequency of the output audio, as reported in the [Main settings panel](#main-settings-panel). It is re-calculated whenever you change the file you have open or re-enable the effect.
+
+#### Smoothing
+
+Smoothing uses a window average over some of the last audio samples to 'smoothen' out the image and reduce any rapid changes in frequency by making sharp corners more curved. The value of the slider increases the size of the window that is used to take an average, making the image smoother.
+
+![smoothing](https://user-images.githubusercontent.com/38670946/188267758-7adc16e6-0f9d-4628-9c67-7839c706096b.gif)
+
+You can clearly hear the effect this has on the audio, reducing any 'buzzing' or other unwanted artifacts of rapid changes in frequency.
+
+#### Vertical shift
+
+For every other audio sample or point drawn, the vertical shift applies a displacement to the image either in the positive or negative y direction. This means in the first sample drawn, it might increase the y position, and in the next sample, it will decrease the y position. This gives the effect of making horizontal lines 'thicker'.
+
+![vertical shift](https://user-images.githubusercontent.com/38670946/188268402-02064d3b-944e-45e2-b98c-54f013e4bf3a.gif)
+
+This is another effect that can vary how it looks a lot depending on what kind of display you use since it takes advantage of very high-frequency audio to change how the image looks, without changing the audio much at all.
+
+#### Horizontal shift
+
+Very similar to the [vertical shift](#vertical-shift) effect, except now the displacement is in the x-axis. This creates very similar visuals to the vertical shift, but now the vertical lines look thicker.
+
+![horizontal shift](https://user-images.githubusercontent.com/38670946/188268790-8f41a3d6-cee3-4073-9895-e3345c68b49a.gif)
+
 ### Frequency slider
 
 ![image](https://user-images.githubusercontent.com/38670946/187370762-dcc38857-2cf9-4f1d-af17-ef1c18535aec.png)
