@@ -695,7 +695,21 @@ todo
 
 ## Animation
 
-todo
+### Seesaw
+
+![seesaw](https://user-images.githubusercontent.com/38670946/188313958-40334b6c-f9fe-48a4-a0fc-5348a27f1cc2.gif)
+
+### Linear
+
+![linear](https://user-images.githubusercontent.com/38670946/188313962-3f06edd0-40d0-4fc3-bfe1-bf31ae8558ac.gif)
+
+### Forward
+
+![forward](https://user-images.githubusercontent.com/38670946/188314003-8f23d1cb-d9d9-47ce-b0da-5d2f89712f05.gif)
+
+### Reverse
+
+![reverse](https://user-images.githubusercontent.com/38670946/188314010-235a49d3-a310-4897-b5f9-de7350da0aeb.gif)
 
 ## Blender
 
