@@ -703,7 +703,7 @@ By default, every slider has a 'static' animation, which just means there is no 
 
 There are currently five animation types: Static, Seesaw, Linear, Forward, and Reverse. For all non-static animations, the speed of the animation is controlled with the same slider that controls the value of the effect. When the slider is all the way to the left, the animation has a speed of 0 and will be paused. As the slider moves to the right, the speed of the animation increases.
 
-Below are details of each non-static animation type
+Below are details of each non-static animation type:
 
 ### Seesaw
 
