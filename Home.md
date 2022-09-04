@@ -479,7 +479,7 @@ The current 'actual' frequency of the audio is displayed for each audio channel 
 
 The Octave slider snaps to specific values between -5 and +5. These values correspond to the number of octave shifts to be applied to the current frequency as specified in the [Target frequency slider](#frequency-slider). Increasing the audio by a single octave has the effect of doubling the target frequency, whereas decreasing the octave halves the frequency.
 
-The Mic Volume slider controls how sensitive [microphone input](#microphone-input) affecting sliders is. If you change the range of this slider using the [Sldiers](#sliders) menu item, you can also make the microphone input decrease a slider's value.
+The Mic Volume slider controls how sensitive [microphone input](#microphone-input) affecting sliders is. If you change the range of this slider using the [Sliders](#sliders) menu item, you can also make the microphone input decrease a slider's value.
 
 ### 3D .obj settings panel
 
@@ -691,7 +691,17 @@ todo
 
 ## Microphone input
 
-todo
+Microphone input in osci-render allows you to fluctuate the value of a slider using the volume of your microphone. This can be useful if you are using osci-render for visuals and want some audio-reactive visuals that change depending on the volume of the surroundings.
+
+Next to most sliders, you will see a microphone icon. When you click on the icon, it will turn red indicating that the microphone is being used to change the slider value. If you speak into your microphone, you should see the slider move slightly, increasing the value of the slider from wherever it was.
+
+![microphone button](https://user-images.githubusercontent.com/38670946/188333053-5452722c-6771-4551-926b-58e5dd86de77.png)
+
+When this is active, the slider is locked in place and cannot be changed from the value set before enabling microphone control.
+
+To change the sensitivity of the microphone input, you can use the "Mic Volume" slider in the [Main settings panel](#main-settings-panel). If you change the range of this slider using the [Sliders](#sliders) menu item, you can also make the microphone input decrease a slider's value.
+
+If osci-render doesn't detect a microphone when you start the program (your default microphone), the icons will have a line through them indicating they are disabled. Clicking on the icons in this case will do nothing.
 
 ## Animation
 
