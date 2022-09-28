@@ -369,6 +369,8 @@ Using the two sliders at the top-left, you can configure the intensity/brightnes
 
 ## Main interface
 
+![image](https://user-images.githubusercontent.com/38670946/192869604-43bbad2c-8ade-420f-b570-23af8039da92.png)
+
 ### Main settings panel
 
 ![image](https://user-images.githubusercontent.com/38670946/187172784-56d6d2f3-73c3-454c-9409-67a17267ac44.png)
