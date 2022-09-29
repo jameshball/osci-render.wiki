@@ -80,7 +80,7 @@ A great list of example .svg files is available here: https://dev.w3.org/SVG/too
 
 .lua files in osci-render are used to generate raw audio samples using the [Lua programming language](https://www.lua.org/). These work differently from the other files since they are a 'micro-program' within osci-render and have a state that you can completely configure yourself.
 
-When you create a .lua file using the [Create File](#file-modification) button, and then edit the file using [Edit File](#file-modification), you will see a simple example script that explains in detail how you can write a program in Lua.
+When you create a .lua file using the [Create File](#file-modification) button, and then edit the file using [Edit File](#file-modification), you will see an example script that renders a mini version of osci-render within osci-render. It is well commented and explains in detail how you could write a similar program in Lua.
 
 The return type of a Lua program is an array of two values. These correspond to the left and right audio channels of a single audio sample, or the x and y coordinates of a single dot drawn to the screen. These values should fall in the range of -1 to +1, with `{ -1, -1 }` being the left-most, bottom-most point, `{ 0, 0 }` being the centre of the display, and `{ 1, 1 }` being the right-most, top-most point.
 
