@@ -133,7 +133,7 @@ function line(a, b, t)
 end
 
 focal_length = slider_c
-camera_z = slider_b * 10
+camera_z = slider_b * 3
 
 -- projects a 3D point into 2D
 function project(point)
@@ -215,7 +215,7 @@ end
 -- doing this to avoid recomputation for every sample.
 -- prev_start ~= start_index == true whenever a new line has started
 if prev_start ~= start_index then
-  rotate_speed = slider_d * step / 1000
+  rotate_speed = slider_d * step / 10000
   -- rotate and project the start and end points
   proj_start = project(rotate(points[start_index], rotate_speed, rotate_speed, 0))
   proj_end = project(rotate(points[end_index], rotate_speed, rotate_speed, 0))
