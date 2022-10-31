@@ -70,7 +70,7 @@ There is a great list of example .obj files available here: https://people.sc.fs
 
 .txt files are also the most 'sensible' [file to edit](#file-modification) in osci-render since any changes made are immediately reflected as text.
 
-To customize the size of some lines of text, you can write "$text_size=" followed by a number at the start of the line to change the text size for that line. e.g. "$text_size=50" will make the text size 50 for that line. The default text size is 100. If for some reason you still want to write "$text_size=", you can escape it with a backslash. e.g. "\\$text_size=50". This slightly changes the syntax for writing a backslash, as you now need to write "\\\\" instead of "\\".
+To customize the size of some lines of text, you can write `$text_size=` followed by a number at the start of the line to change the text size for that line. e.g. `$text_size=50` will make the text size 50 for that line. The default text size is 100. If for some reason you still want to write `$text_size=`, you can escape it with a backslash. e.g. `\\$text_size=50`. This slightly changes the syntax for writing a backslash, as you now need to write `\\\\` instead of `\\`.
 
 ### .svg files
 
