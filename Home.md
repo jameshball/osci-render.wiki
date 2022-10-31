@@ -6,6 +6,8 @@
 
 The goal of this documentation is to describe all aspects of osci-render in detail. If you read this and still have questions that you think should be answered in the documentation, please [raise an issue](https://github.com/jameshball/osci-render/issues/new) and let me know.
 
+**PLEASE NOTE: If you are reading this from the downloaded `documentation.pdf` from the Releases page, you will have a much better experience online on the [osci-render wiki](https://github.com/jameshball/osci-render/wiki) since there are a lot of animated images.**
+
 ## Getting started
 
 todo
