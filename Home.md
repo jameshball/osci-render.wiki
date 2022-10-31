@@ -70,6 +70,8 @@ There is a great list of example .obj files available here: https://people.sc.fs
 
 .txt files are also the most 'sensible' [file to edit](#file-modification) in osci-render since any changes made are immediately reflected as text.
 
+To customize the size of some lines of text, you can write "$text_size=" followed by a number at the start of the line to change the text size for that line. e.g. "$text_size=50" will make the text size 50 for that line. The default text size is 100. If for some reason you still want to write "$text_size=", you can escape it with a backslash. e.g. "\\$text_size=50". This slightly changes the syntax for writing a backslash, as you now need to write "\\\\" instead of "\\".
+
 ### .svg files
 
 .svg files are common vector image formats that look great on an oscilloscope as they are not defined in terms of pixels, but rather shapes and positions. They also naturally trace a path, making the image very crisp with very few jumps of the oscilloscope beam.
@@ -712,6 +714,8 @@ Almost everything in osci-render that can be controlled using a slider can also 
 By default, every slider has a 'static' animation, which just means there is no animation at all and the effect's value is the same as the value displayed by the slider. To change the animation type, just use the dropdown to the right of most sliders in osci-render:
 
 ![animation types](https://user-images.githubusercontent.com/38670946/188332137-a5b58d81-d244-4555-b3fc-1f22e3d8b90f.png)
+
+When you choose an animation other than Static, it will change the colour of the knob of the effect you are now animating to green. This clearly highlights which effects or sliders are static and which are being animated.
 
 There are currently five animation types: Static, Seesaw, Linear, Forward, and Reverse. For all non-static animations, the speed of the animation is controlled with the same slider that controls the value of the effect. When the slider is all the way to the left, the animation has a speed of 0 and will be paused. As the slider moves to the right, the speed of the animation increases.
 
