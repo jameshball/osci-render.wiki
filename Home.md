@@ -715,13 +715,21 @@ Almost everything in osci-render that can be controlled using a slider can also 
 
 By default, every slider has a 'static' animation, which just means there is no animation at all and the effect's value is the same as the value displayed by the slider. To change the animation type, just use the dropdown to the right of most sliders in osci-render:
 
-![animation types](https://user-images.githubusercontent.com/38670946/188332137-a5b58d81-d244-4555-b3fc-1f22e3d8b90f.png)
+![animation types](https://user-images.githubusercontent.com/38670946/211085080-21878722-afeb-4d4a-98e8-d354fe0dc9f3.png)
 
 When you choose an animation other than Static, it will change the colour of the knob of the effect you are now animating to green. This clearly highlights which effects or sliders are static and which are being animated.
 
-There are currently five animation types: Static, Seesaw, Linear, Forward, and Reverse. For all non-static animations, the speed of the animation is controlled with the same slider that controls the value of the effect. When the slider is all the way to the left, the animation has a speed of 0 and will be paused. As the slider moves to the right, the speed of the animation increases.
+There are currently seven animation types: Static, Sine, Square, Seesaw, Triangle, Sawtooth, and Reverse Sawtooth. For all non-static animations, the speed of the animation is controlled with the slider that replaces the original slider, now with a green knob. The slider now controls the frequency in Hz of the animation. This can range from 0Hz to 100Hz as labelled on the slider.
 
 Below are details of each non-static animation type:
+
+### Sine
+
+Sine animates along a sine wave. It has smooth motion, like [Seesaw](#seesaw), but spends less time at the minimum and maximum values.
+
+### Square
+
+Square animates along a square wave. Half of the time it is at the minimum value of the effect, and the rest of the time it's at the maximum value. This flickers between the min and max values.
 
 ### Seesaw
 
@@ -731,23 +739,23 @@ Once it reaches the end, the direction of the animation is reversed and it retur
 
 ![seesaw](https://user-images.githubusercontent.com/38670946/188313958-40334b6c-f9fe-48a4-a0fc-5348a27f1cc2.gif)
 
-### Linear
+### Triangle
 
-The Linear animation type has a constant speed throughout the animation from minimum to maximum effect value, and then back to the minimum. This makes the animation abruptly change direction when the effect's value reaches the maximum.
+The Triangle animation type animates along a triangle wave. It has a constant speed throughout the animation from minimum to maximum effect value, and then back to the minimum. This makes the animation abruptly change direction when the effect's value reaches the maximum. In older versions of osci-render, this was called 'Linear'.
 
-![linear](https://user-images.githubusercontent.com/38670946/188313962-3f06edd0-40d0-4fc3-bfe1-bf31ae8558ac.gif)
+![triangle](https://user-images.githubusercontent.com/38670946/188313962-3f06edd0-40d0-4fc3-bfe1-bf31ae8558ac.gif)
 
-### Forward
+### Sawtooth
 
-Forward is the same as [Linear](#linear) in that the speed is constant, however, it does not change direction and instead increases from the minimum effect value to the maximum and then instantly snaps back to the minimum afterwards.
+Sawtooth animates along a sawtooth wave. It is the same as [Triangle](#triangle) in that the speed is constant, however, it does not change direction and instead increases from the minimum effect value to the maximum and then instantly snaps back to the minimum afterwards. In older versions of osci-render, this was called 'Forward'.
 
-![forward](https://user-images.githubusercontent.com/38670946/188314003-8f23d1cb-d9d9-47ce-b0da-5d2f89712f05.gif)
+![sawtooth](https://user-images.githubusercontent.com/38670946/188314003-8f23d1cb-d9d9-47ce-b0da-5d2f89712f05.gif)
 
-### Reverse
+### Reverse Sawtooth
 
-Reverse is the same as [Forward](#forward), except it moves in the opposite direction. It starts at the maximum effect value and decreases to the minimum before it snaps back to the maximum.
+Reverse Sawtooth is the same as [Sawtooth](#sawtooth), except it moves in the opposite direction. It starts at the maximum effect value and decreases to the minimum before it snaps back to the maximum. In older versions of osci-render, this was called 'Reverse'.
 
-![reverse](https://user-images.githubusercontent.com/38670946/188314010-235a49d3-a310-4897-b5f9-de7350da0aeb.gif)
+![reverse sawtooth](https://user-images.githubusercontent.com/38670946/188314010-235a49d3-a310-4897-b5f9-de7350da0aeb.gif)
 
 ## Blender
 
