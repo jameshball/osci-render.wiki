@@ -4,9 +4,9 @@
 
 # Osci-render User Documentation
 
-The goal of this documentation is to describe all aspects of osci-render in detail. If you read this and still have questions that you think should be answered in the documentation, please [raise an issue](https://github.com/jameshball/osci-render/issues/new) and let me know.
+WARNING: THIS IS OUTDATED AND FOR THE LEGACY VERSION OF OSCI-RENDER, NOT OSCI-RENDER 2.0.
 
-**PLEASE NOTE: If you are reading this from the downloaded `documentation.pdf` from the Releases page, you will have a much better experience online on the [osci-render wiki](https://github.com/jameshball/osci-render/wiki) since there are a lot of animated images.**
+The goal of this documentation is to describe all aspects of osci-render in detail. If you read this and still have questions that you think should be answered in the documentation, please [raise an issue](https://github.com/jameshball/osci-render/issues/new) and let me know.
 
 ## Getting started
 
